@@ -9,6 +9,7 @@ ENV GID=${GID}
 ENV APP_PATH=/var/www/html/${PROJECT_NAME}
 
 COPY ./php/php.ini /usr/local/etc/php/php.ini
+COPY ./php/php-fpm.conf /usr/local/etc/php-fpm.d/zz-laravel.conf
 
 WORKDIR ${APP_PATH}
 
@@ -70,9 +71,11 @@ RUN mkdir -p \
         ${APP_PATH}/storage \
         ${APP_PATH}/bootstrap/cache \
         /run/php \
+        /var/log/php \
     && chown -R laravel:laravel \
         ${APP_PATH} \
-        /run/php
+        /run/php \
+        /var/log/php
 
 USER laravel
 
